@@ -71,3 +71,23 @@ def test_route_pgcd():
 def test_factorielle_trop_grand():
     with pytest.raises(ValueError):
         m.factorielle(1001)
+
+def test_ppcm_normal():
+    assert m.ppcm(4, 6) == 12
+
+
+def test_ppcm_limite():
+    assert m.ppcm(1, 1) == 1
+    assert m.ppcm(7, 7) == 7
+
+
+def test_ppcm_erreur():
+    with pytest.raises(ValueError):
+        m.ppcm(0, 5)
+    with pytest.raises(ValueError):
+        m.ppcm(-4, 6)
+
+
+def test_route_ppcm():
+    assert client.get("/math/ppcm?a=4&b=6").json()["resultat"] == 12
+    assert client.get("/math/ppcm?a=0&b=6").status_code == 400

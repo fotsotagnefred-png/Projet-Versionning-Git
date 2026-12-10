@@ -3,7 +3,7 @@ from fastapi import HTTPException
 from fastapi.testclient import TestClient
 
 from app.main import app
-from app.texte import compter_voyelles, est_palindrome, inverser
+from app.texte import compter_mots, compter_voyelles, est_palindrome, inverser
 
 client = TestClient(app)
 
@@ -70,3 +70,24 @@ def test_route_inverser():
     r = client.get("/texte/inverser/abc")
     assert r.status_code == 200
     assert r.json() == {"resultat": "cba", "erreur": None, "version": "1.1.0"}
+
+def test_compter_mots_normal():
+    assert compter_mots("le chat dort") == 3
+
+
+def test_compter_mots_limite():
+    assert compter_mots("bonjour") == 1
+    assert compter_mots("  plusieurs   espaces  ici ") == 3
+
+
+def test_compter_mots_erreur():
+    with pytest.raises(HTTPException) as info:
+        compter_mots("   ")
+    assert info.value.status_code == 400
+
+
+def test_route_compter_mots():
+    r = client.get("/texte/compter_mots/le chat dort")
+    assert r.status_code == 200
+    assert r.json() == {"resultat": 3, "erreur": None, "version": "1.1.0"}
+    assert client.get("/texte/compter_mots/ ").status_code == 400
