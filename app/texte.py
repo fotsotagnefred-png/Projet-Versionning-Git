@@ -41,3 +41,14 @@ def compter_voyelles(texte: str) -> int:
 @router.get("/compter_voyelles/{texte}")
 def route_compter_voyelles(texte: str):
     return reponse(compter_voyelles(texte))
+
+
+def compter_mots(texte: str) -> int:
+    if not texte.strip():
+        erreur_400("Le texte ne peut pas être vide")
+    return len(texte.split())
+
+
+@router.get("/compter_mots/{texte}")
+def route_compter_mots(texte: str):
+    return reponse(compter_mots(texte))
