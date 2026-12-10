@@ -3,6 +3,7 @@ from math import gcd
 from fastapi import APIRouter
 
 from app.erreurs import erreur_400
+from app.reponse import reponse
 
 router = APIRouter(prefix="/math", tags=["math"])
 
@@ -23,7 +24,7 @@ def factorielle(n: int) -> int:
 @router.get("/factorielle")
 def route_factorielle(n: int):
     try:
-        return {"resultat": factorielle(n)}
+        return reponse(factorielle(n))
     except ValueError as e:
         erreur_400(str(e))
 
@@ -46,7 +47,7 @@ def est_premier(n: int) -> bool:
 @router.get("/est_premier")
 def route_est_premier(n: int):
     try:
-        return {"resultat": est_premier(n)}
+        return reponse(est_premier(n))
     except ValueError as e:
         erreur_400(str(e))
 
@@ -63,6 +64,6 @@ def pgcd(a: int, b: int) -> int:
 @router.get("/pgcd")
 def route_pgcd(a: int, b: int):
     try:
-        return {"resultat": pgcd(a, b)}
+        return reponse(pgcd(a, b))
     except ValueError as e:
         erreur_400(str(e))

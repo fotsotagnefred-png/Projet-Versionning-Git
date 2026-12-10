@@ -1,13 +1,15 @@
 from fastapi import FastAPI
 
 from app import conversion, math_outils, texte
+from app.reponse import installer_format_erreurs, reponse
 
-app = FastAPI(title="API de petits outils")
+app = FastAPI(title="API de petits outils", version="1.1.0")
+installer_format_erreurs(app)
 
 
 @app.get("/sante")
 def sante():
-    return {"status": "ok"}
+    return reponse("ok")
 
 
 # Routeurs des modules (un par membre)

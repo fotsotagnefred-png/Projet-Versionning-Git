@@ -53,12 +53,14 @@ def test_euros_devise_devise_inconnue():
 def test_route_celsius_fahrenheit():
     r = client.get("/conversion/celsius-fahrenheit/100")
     assert r.status_code == 200
-    assert r.json()["fahrenheit"] == 212
+    assert r.json() == {"resultat": 212, "erreur": None, "version": "1.1.0"}
 
 
 def test_route_km_miles_negatif():
     r = client.get("/conversion/km-miles/-5")
     assert r.status_code == 400
+    assert r.json()["resultat"] is None
+    assert r.json()["erreur"] == "la distance ne peut pas être négative"
 
 
 def test_route_euros_devise_inconnue():
