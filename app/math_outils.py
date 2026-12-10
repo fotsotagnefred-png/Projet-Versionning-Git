@@ -67,3 +67,17 @@ def route_pgcd(a: int, b: int):
         return reponse(pgcd(a, b))
     except ValueError as e:
         erreur_400(str(e))
+
+def ppcm(a: int, b: int) -> int:
+    """Plus petit commun multiple de a et b (entiers strictement positifs)."""
+    if a <= 0 or b <= 0:
+        raise ValueError("a et b doivent être strictement positifs")
+    return a * b // gcd(a, b)
+
+
+@router.get("/ppcm")
+def route_ppcm(a: int, b: int):
+    try:
+        return reponse(ppcm(a, b))
+    except ValueError as e:
+        erreur_400(str(e))
