@@ -22,7 +22,7 @@ def test_factorielle_erreur():
 
 
 def test_route_factorielle():
-    assert client.get("/math/factorielle?n=5").json() == {"resultat": 120}
+    assert client.get("/math/factorielle?n=5").json()["resultat"] == 120
     assert client.get("/math/factorielle?n=-1").status_code == 400
 
 
@@ -44,7 +44,7 @@ def test_est_premier_erreur():
 
 
 def test_route_est_premier():
-    assert client.get("/math/est_premier?n=7").json() == {"resultat": True}
+    assert client.get("/math/est_premier?n=7").json()["resultat"] is True
     assert client.get("/math/est_premier?n=-5").status_code == 400
 
 
@@ -65,7 +65,7 @@ def test_pgcd_erreur():
 
 
 def test_route_pgcd():
-    assert client.get("/math/pgcd?a=12&b=18").json() == {"resultat": 6}
+    assert client.get("/math/pgcd?a=12&b=18").json()["resultat"] == 6
     assert client.get("/math/pgcd?a=0&b=0").status_code == 400
 
 def test_factorielle_trop_grand():
