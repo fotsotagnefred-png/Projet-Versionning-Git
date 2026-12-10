@@ -3,6 +3,7 @@ import unicodedata
 from fastapi import APIRouter
 
 from app.erreurs import erreur_400
+from app.reponse import reponse
 
 router = APIRouter(prefix="/texte", tags=["texte"])
 
@@ -16,7 +17,7 @@ def est_palindrome(mot: str) -> bool:
 
 @router.get("/est_palindrome/{mot}")
 def route_est_palindrome(mot: str):
-    return {"mot": mot, "resultat": est_palindrome(mot)}
+    return reponse(est_palindrome(mot))
 
 
 def inverser(texte: str) -> str:
@@ -27,7 +28,7 @@ def inverser(texte: str) -> str:
 
 @router.get("/inverser/{texte}")
 def route_inverser(texte: str):
-    return {"texte": texte, "resultat": inverser(texte)}
+    return reponse(inverser(texte))
 
 
 def compter_voyelles(texte: str) -> int:
@@ -39,4 +40,4 @@ def compter_voyelles(texte: str) -> int:
 
 @router.get("/compter_voyelles/{texte}")
 def route_compter_voyelles(texte: str):
-    return {"texte": texte, "resultat": compter_voyelles(texte)}
+    return reponse(compter_voyelles(texte))
