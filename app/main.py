@@ -1,7 +1,8 @@
 from fastapi import FastAPI
 
-from app import conversion, math_outils, texte
+from app import conversion, math_outils
 from app.reponse import installer_format_erreurs, reponse
+from app.routes import texte
 
 app = FastAPI(title="API de petits outils", version="1.1.0")
 installer_format_erreurs(app)
